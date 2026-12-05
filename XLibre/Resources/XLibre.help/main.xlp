@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XLibre Help: the book Help shows for XLibre. The format is XLP;
+     see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>XLibre Help</title>
+</header>
+
+<chapter id="running-x11-programs" name="Running X11 programs" keywords="x11 x xterm program start applications menu display">
+<p>XLibre runs X11 programs, written for Linux and BSD desktops, beside NextBSD's own apps. Open XLibre and it opens an <b>xterm</b>: programs you start from there, such as <code>xclock</code> or <code>firefox</code>, open their windows on the desktop.</p>
+
+<aside>
+  <h2>From the keyboard</h2>
+  <table>
+    <tr><td><kbd>⌘N</kbd></td><td>New xterm</td></tr>
+    <tr><td><kbd>⌘,</kbd></td><td>Preferences</td></tr>
+    <tr><td><kbd>⌘H</kbd></td><td>Hide every X11 window</td></tr>
+    <tr><td><kbd>⌘Q</kbd></td><td>Quit XLibre and its X11 programs</td></tr>
+  </table>
+  <tip>Menu shortcuts use the Command key. On a PC keyboard that is the Start (Windows) key. They work while an X11 window is in front, too.</tip>
+  <related>
+    <ref id="x11-windows">X11 windows</ref>
+    <ref id="xlibre-preferences">Preferences</ref>
+  </related>
+</aside>
+
+
+<p><b>Applications › xterm</b> (<kbd>⌘N</kbd>) opens another xterm. Other programs you add are listed below it: see <ref id="xlibre-preferences">Preferences</ref>.</p>
+
+<p>To open an X11 program from File Viewer, open it with XLibre: XLibre starts if it isn't running, and runs that program instead of an xterm.</p>
+
+<note>Start X11 programs from an xterm, not from Terminal. Only XLibre and the programs it starts know where its X server is.</note>
+</chapter>
+
+<chapter id="x11-windows" name="X11 windows" keywords="window title bar minimize zoom maximize close hide dock full screen displays">
+<p>X11 windows get NextBSD title bars, drawn in the desktop's style, and move, stack and tile with your other windows.</p>
+<ul>
+  <li>The <b>close</b> button asks the program to close the window.</li>
+  <li>The <b>minimize</b> button minimizes the window as other apps' windows are, into the Dock unless you chose otherwise in Workspace Preferences. Click it there to bring it back.</li>
+  <li>The <b>zoom</b> button makes the window fill the screen, but for the Dock; click it again for its size before.</li>
+</ul>
+<p>All of them belong to XLibre, so its menu stays while you work in one, and <b>Hide</b> (<kbd>⌘H</kbd>) hides them all together.</p>
+<p>A program that goes full screen, such as a video player, fills the display it is mostly on. With several displays, X11 programs see each one as its own monitor.</p>
+<p><b>Quit</b> (<kbd>⌘Q</kbd>) asks first while X11 windows are open: <b>All X11 applications will close.</b></p>
+</chapter>
+
+<chapter id="x11-copy-paste" name="Copy and paste" keywords="clipboard copy paste selection pasteboard xterm middle">
+<p>XLibre passes copied text, rich text and pictures both ways between X11 programs and NextBSD apps:</p>
+<ul>
+  <li>What you copy in an X11 program pastes in NextBSD apps with <kbd>⌘V</kbd>, and what you copy in a NextBSD app pastes in X11 programs.</li>
+  <li>Text you select in an X11 program, which X11 pastes with the middle button, is shared with NextBSD apps' middle-button paste too.</li>
+  <li>In xterm, just selecting text copies it, so <kbd>⌘V</kbd> pastes it in other apps. Turn this off in Preferences.</li>
+</ul>
+</chapter>
+
+<chapter id="xlibre-preferences" name="Preferences" keywords="preferences startup xterm clipboard low resolution hidpi applications menu">
+<p><b>Info › Preferences…</b> (<kbd>⌘,</kbd>):</p>
+<ul>
+  <li><b>Run when XLibre starts</b>: the command XLibre runs when it opens, <code>/usr/X11/bin/xterm</code> at first. Add options after it, such as <code>xclock -digital</code>. Leave it empty to start nothing.</li>
+  <li><b>Copy xterm selections to the clipboard</b>, on at first. xterms opened after you change it follow it.</li>
+  <li><b>Open in low resolution</b>, off at first. On a HiDPI display, X11 programs normally draw at its full sharpness. With this on, they draw at the ordinary size and are scaled up, which some older programs need. It takes effect the next time XLibre opens.</li>
+</ul>
+<h2>More programs in the Applications menu</h2>
+<p>The <code>XLibreApplications</code> setting adds programs below xterm. Each one is a command, or a name, a command and a shortcut key. In an xterm:</p>
+<pre>defaults write XLibre XLibreApplications '("xclock", {Name = "Clock"; Command = "xclock -digital"; Key = "k";})'</pre>
+<p>They are listed the next time XLibre opens.</p>
+</chapter>
+
+<chapter id="xlibre-trouble" name="If something doesn't work" keywords="error x server xauth quit black screen sharing">
+<ul>
+  <li><b>There is no X server at …</b> XLibre.app is missing its X server, <code>Xnextbsd</code>, which belongs in its Resources folder.</li>
+  <li><b>xauth isn't installed.</b> XLibre needs <code>xauth</code> in <code>/usr/X11/bin</code> to keep its X server private to you.</li>
+  <li><b>The X server quit while starting.</b> Its messages are in XLibre's log. Try again; if it keeps happening, report it with those messages.</li>
+  <li><b>XLibre quits by itself.</b> When its X server stops, XLibre quits, and its X11 programs close.</li>
+  <li><b>A program says it can't open the display.</b> It was started from Terminal or another app. Start it from an xterm or the Applications menu.</li>
+  <li><b>Screen sharing shows black.</b> An X11 program that shares or records the screen, such as Firefox in a video call, is asked about first, by its own name. Allow it in the Screen Recording question.</li>
+</ul>
+</chapter>
+</document>
