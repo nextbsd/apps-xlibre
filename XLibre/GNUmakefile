@@ -62,9 +62,17 @@ $(APP_NAME)_OBJC_FILES = \
 		xcb/utils/Comparators.m \
 		xcb/utils/Transformers.m
 
+# NextBSD ships libdispatch as /usr/lib/system/libsystem_dispatch (#817);
+# other systems keep the usual -ldispatch.
+ifeq ($(shell uname -s),Linux)
+XL_DISPATCH_LIB = -ldispatch
+else
+XL_DISPATCH_LIB = -L/usr/lib/system -lsystem_dispatch
+endif
+
 $(APP_NAME)_GUI_LIBS = \
 		$(shell pkg-config --libs xcb xcb-icccm xcb-xfixes xcb-aux xcb-cursor xcb-shape xcb-randr) \
-		-lxcb-util -ldispatch
+		-lxcb-util $(XL_DISPATCH_LIB)
 
 ### To avoid a -ldispatch path issue with clang on Debian
 ifeq ($(shell uname -s),Linux)
