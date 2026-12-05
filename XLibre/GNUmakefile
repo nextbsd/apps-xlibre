@@ -63,8 +63,10 @@ $(APP_NAME)_OBJC_FILES = \
 		xcb/utils/Transformers.m
 
 # NextBSD ships libdispatch as /usr/lib/system/libsystem_dispatch (#817);
-# other systems (FreeBSD, Linux) keep the usual -ldispatch.
-ifeq ($(shell uname -s),NextBSD)
+# other systems (FreeBSD, Linux) keep the usual -ldispatch. Ask the target's
+# GNUstep, not uname, so cross-builds from Linux pick the right one:
+# NextBSD's gnustep-make links libsystem_blocks.
+ifneq ($(findstring system_blocks,$(BLOCKS_LIB_FLAG)),)
 XL_DISPATCH_LIB = -L/usr/lib/system -lsystem_dispatch
 else
 XL_DISPATCH_LIB = -ldispatch
