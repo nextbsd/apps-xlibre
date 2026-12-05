@@ -63,11 +63,11 @@ $(APP_NAME)_OBJC_FILES = \
 		xcb/utils/Transformers.m
 
 # NextBSD ships libdispatch as /usr/lib/system/libsystem_dispatch (#817);
-# other systems keep the usual -ldispatch.
-ifeq ($(shell uname -s),Linux)
-XL_DISPATCH_LIB = -ldispatch
-else
+# other systems (FreeBSD, Linux) keep the usual -ldispatch.
+ifeq ($(shell uname -s),NextBSD)
 XL_DISPATCH_LIB = -L/usr/lib/system -lsystem_dispatch
+else
+XL_DISPATCH_LIB = -ldispatch
 endif
 
 $(APP_NAME)_GUI_LIBS = \
