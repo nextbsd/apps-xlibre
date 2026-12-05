@@ -21,7 +21,7 @@ VERSION = 0.2.0
 
 APP_NAME = XLibre
 $(APP_NAME)_APPLICATION_ICON = XLibre.png
-$(APP_NAME)_RESOURCE_FILES = XLibre.png
+$(APP_NAME)_RESOURCE_FILES = XLibre.png Resources/XLibre.help
 export APP_NAME
 
 # Include paths for the xcb abstraction layer
