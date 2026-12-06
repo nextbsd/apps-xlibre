@@ -9,6 +9,8 @@
 <chapter id="running-x11-programs" name="Running X11 programs" keywords="x11 x xterm program start applications menu display">
 <p>XLibre runs X11 programs, written for Linux and BSD desktops, beside NextBSD's own apps. Open XLibre and it opens an <b>xterm</b>: programs you start from there, such as <code>xclock</code> or <code>firefox</code>, open their windows on the desktop.</p>
 
+<img src="xlibre-windows.png" width="720"/>
+
 <aside>
   <h2>From the keyboard</h2>
   <table>
