@@ -428,14 +428,44 @@ NSString *const URSXConnectionLostNotification = @"URSXConnectionLostNotificatio
 
 #pragma mark - Preferences
 
+/* The Preferences panel's layout (nextbsd/nextbsd#871), in the sizes the
+   theme draws controls at (nextbsd-theme AppearanceMetrics.h). */
+#define XLPrefsMargin 24.0       /* METRICS_CONTENT_SIDE_MARGIN */
+#define XLPrefsTopMargin 15.0    /* METRICS_CONTENT_TOP_MARGIN */
+#define XLPrefsBottomMargin 20.0 /* METRICS_CONTENT_BOTTOM_MARGIN */
+#define XLPrefsLabelGap 8.0      /* METRICS_SPACE_8 */
+#define XLPrefsGroupGap 20.0     /* METRICS_SPACE_20 */
+#define XLPrefsFieldHeight 22.0  /* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define XLPrefsCheckHeight 18.0  /* METRICS_RADIO_BUTTON_SIZE */
+#define XLPrefsCheckSpacing 20.0 /* METRICS_RADIO_BUTTON_LINE_SPACING */
+#define XLPrefsCheckIndent 18.0  /* a checkbox's title, for its note */
+#define XLPrefsWidth 388.0
+#define XLPrefsNoteHeight 32.0
+#define XLPrefsScaleNoteHeight 40.0
+#define XLPrefsHeight (XLPrefsTopMargin + XLPrefsFieldHeight \
+    + XLPrefsLabelGap + XLPrefsFieldHeight + XLPrefsLabelGap \
+    + XLPrefsNoteHeight + XLPrefsGroupGap + XLPrefsCheckSpacing \
+    + XLPrefsCheckHeight + 2 + XLPrefsScaleNoteHeight \
+    + XLPrefsBottomMargin)
+
+/* A frame given by its distance from the top of the panel. */
+static NSRect XLPrefsRect(CGFloat x, CGFloat top, CGFloat width,
+                          CGFloat height)
+{
+    return NSMakeRect(x, XLPrefsHeight - top - height, width, height);
+}
+
 - (void)showPreferences:(id)sender
 {
     if (_prefs == nil) {
         NSTextField *label, *note;
         NSView *view;
+        CGFloat x = XLPrefsMargin, top = XLPrefsTopMargin;
 
         _prefs = [[NSPanel alloc]
-            initWithContentRect:NSMakeRect(0, 0, 420, 228)
+            initWithContentRect:NSMakeRect(0, 0,
+                                           XLPrefsWidth + 2 * XLPrefsMargin,
+                                           XLPrefsHeight)
                       styleMask:NSTitledWindowMask | NSClosableWindowMask
                         backing:NSBackingStoreBuffered
                           defer:YES];
@@ -444,21 +474,25 @@ NSString *const URSXConnectionLostNotification = @"URSXConnectionLostNotificatio
         [_prefs setDelegate:(id)self];
         view = [_prefs contentView];
 
-        label = [[NSTextField alloc] initWithFrame:NSMakeRect(16, 186, 388, 20)];
+        label = [[NSTextField alloc] initWithFrame:
+                    XLPrefsRect(x, top, XLPrefsWidth, XLPrefsFieldHeight)];
         [label setStringValue:@"Run when XLibre starts:"];
         [label setEditable:NO];
         [label setSelectable:NO];
         [label setBezeled:NO];
         [label setDrawsBackground:NO];
         [view addSubview:label];
+        top += XLPrefsFieldHeight + XLPrefsLabelGap;
 
-        _prefsAppToRun = [[NSTextField alloc]
-                             initWithFrame:NSMakeRect(16, 158, 388, 24)];
+        _prefsAppToRun = [[NSTextField alloc] initWithFrame:
+            XLPrefsRect(x, top, XLPrefsWidth, XLPrefsFieldHeight)];
         [_prefsAppToRun setTarget:self];
         [_prefsAppToRun setAction:@selector(appToRunChanged:)];
         [view addSubview:_prefsAppToRun];
+        top += XLPrefsFieldHeight + XLPrefsLabelGap;
 
-        note = [[NSTextField alloc] initWithFrame:NSMakeRect(16, 120, 388, 32)];
+        note = [[NSTextField alloc] initWithFrame:
+                    XLPrefsRect(x, top, XLPrefsWidth, XLPrefsNoteHeight)];
         [note setStringValue:@"Leave empty to start nothing. More programs "
               "for the Applications menu: the XLibreApplications default."];
         [note setEditable:NO];
@@ -467,25 +501,31 @@ NSString *const URSXConnectionLostNotification = @"URSXConnectionLostNotificatio
         [note setDrawsBackground:NO];
         [note setFont:[NSFont systemFontOfSize:[NSFont smallSystemFontSize]]];
         [view addSubview:note];
+        top += XLPrefsNoteHeight + XLPrefsGroupGap;
 
-        _prefsSelectToClipboard = [[NSButton alloc]
-                                      initWithFrame:NSMakeRect(16, 84, 388, 22)];
+        _prefsSelectToClipboard = [[NSButton alloc] initWithFrame:
+            XLPrefsRect(x, top, XLPrefsWidth, XLPrefsCheckHeight)];
         [_prefsSelectToClipboard setButtonType:NSSwitchButton];
         [_prefsSelectToClipboard setTitle:
             @"Copy xterm selections to the clipboard"];
         [_prefsSelectToClipboard setTarget:self];
         [_prefsSelectToClipboard setAction:@selector(selectToClipboardChanged:)];
         [view addSubview:_prefsSelectToClipboard];
+        top += XLPrefsCheckSpacing;
 
-        _prefsLowResolution = [[NSButton alloc]
-                                  initWithFrame:NSMakeRect(16, 56, 388, 22)];
+        _prefsLowResolution = [[NSButton alloc] initWithFrame:
+            XLPrefsRect(x, top, XLPrefsWidth, XLPrefsCheckHeight)];
         [_prefsLowResolution setButtonType:NSSwitchButton];
         [_prefsLowResolution setTitle:@"Open in low resolution"];
         [_prefsLowResolution setTarget:self];
         [_prefsLowResolution setAction:@selector(lowResolutionChanged:)];
         [view addSubview:_prefsLowResolution];
+        top += XLPrefsCheckHeight + 2;
 
-        note = [[NSTextField alloc] initWithFrame:NSMakeRect(34, 14, 370, 40)];
+        note = [[NSTextField alloc] initWithFrame:
+            XLPrefsRect(x + XLPrefsCheckIndent, top,
+                        XLPrefsWidth - XLPrefsCheckIndent,
+                        XLPrefsScaleNoteHeight)];
         [note setStringValue:@"On a HiDPI display, X11 programs draw at 1x "
               "and are scaled up, as in XQuartz. Takes effect the next time "
               "XLibre starts."];
