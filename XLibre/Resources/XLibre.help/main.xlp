@@ -64,8 +64,8 @@
 </ul>
 <h2>More programs in the Applications menu</h2>
 <p>The <code>XLibreApplications</code> setting adds programs below xterm. Each one is a command, or a name, a command and a shortcut key. In an xterm:</p>
-<pre>defaults write XLibre XLibreApplications '("xclock", {Name = "Clock"; Command = "xclock -digital"; Key = "k";})'</pre>
-<p>They are listed the next time XLibre opens.</p>
+<pre>defaults write org.nextbsd.XLibre XLibreApplications '("xclock", {Name = "Clock"; Command = "xclock -digital"; Key = "k";})'</pre>
+<p>They are listed the next time XLibre opens. The command replaces any you added before.</p>
 </chapter>
 
 <chapter id="xlibre-trouble" name="If something doesn't work" keywords="error x server xauth quit black screen sharing">
