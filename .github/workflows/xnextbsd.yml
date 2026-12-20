@@ -46,6 +46,12 @@ on:
 permissions:
   contents: read
 
+env:
+  # The other repositories' releases this builds against: `continuous` on
+  # master, `beta-build` on the beta branch, which publishes xnextbsd-beta
+  # (nextbsd/nextbsd#796). The file is the same on both branches.
+  BUILD_RELEASE: ${{ (github.base_ref || github.ref_name) == 'beta' && 'beta-build' || 'continuous' }}
+
 jobs:
   build:
     name: Xnextbsd (${{ matrix.arch }})
@@ -59,7 +65,7 @@ jobs:
     container:
       # The pinned llvmorg-19.1.7 clang, lld and LLVM binutils at
       # $CROSS_BINDIR, meson, ninja and pkgconf (nextbsd-toolchain#13).
-      image: ghcr.io/nextbsd/nextbsd-toolchain:${{ matrix.arch }}-${{ inputs.fbsd_sha && format('fbsd-{0}', inputs.fbsd_sha) || 'latest' }}
+      image: ghcr.io/nextbsd/nextbsd-toolchain:${{ matrix.arch }}-${{ inputs.fbsd_sha && format('fbsd-{0}', inputs.fbsd_sha) || (github.base_ref || github.ref_name) == 'beta' && 'beta' || 'latest' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -74,19 +80,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$GITHUB_WORKSPACE/sysroot"
-          gh release download continuous \
+          gh release download "$BUILD_RELEASE" \
             --repo nextbsd/nextbsd-freebsd-compat \
             --pattern "nextbsd-base-${{ matrix.arch }}.tar.gz" \
             --output /tmp/base.tar.gz --clobber
-          gh release download continuous \
+          gh release download "$BUILD_RELEASE" \
             --repo nextbsd/nextbsd-userland \
             --pattern "nextbsd-userland-${{ matrix.arch }}.tar.gz" \
             --output /tmp/userland.tar.gz --clobber
-          gh release download continuous \
+          gh release download "$BUILD_RELEASE" \
             --repo nextbsd/nextbsd-displayserver-support \
             --pattern "nextbsd-displayserver-support-${{ matrix.arch }}.tar.gz" \
             --output /tmp/dss.tar.gz --clobber
-          gh release download continuous \
+          gh release download "$BUILD_RELEASE" \
             --repo nextbsd/nextbsd-xlibs \
             --pattern "nextbsd-xlibs-${{ matrix.arch }}.tar.gz" \
             --output /tmp/xlibs.tar.gz --clobber
@@ -113,13 +119,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for a in nextbsd-mesa nextbsd-mesa-x11; do
-            gh release download continuous \
+            gh release download "$BUILD_RELEASE" \
               --repo nextbsd/nextbsd-mesa \
               --pattern "$a-${{ matrix.arch }}.tar.gz" \
               --output "/tmp/$a.tar.gz" --clobber
             tar -C "$GITHUB_WORKSPACE/sysroot" -xzf "/tmp/$a.tar.gz"
           done
-          gh release download continuous \
+          gh release download "$BUILD_RELEASE" \
             --repo nextbsd/nextbsd-xlibre \
             --pattern "nextbsd-xlibre-${{ matrix.arch }}.tar.gz" \
             --output /tmp/xlibre.tar.gz --clobber
@@ -149,7 +155,7 @@ jobs:
   publish:
     needs: build
     # Pushes to master and manual runs from master; never pull requests.
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    if: (github.ref == 'refs/heads/master' || (github.ref == 'refs/heads/beta' && github.event_name == 'workflow_dispatch')) && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -173,11 +179,11 @@ jobs:
       # A rolling release: the tag is moved to this commit and the assets
       # are replaced (same names each run), so the download URLs stay put:
       # https://github.com/nextbsd/apps-xlibre/releases/download/xnextbsd-latest/Xnextbsd-<arch>
-      - name: Publish to the xnextbsd-latest release
+      - name: Publish to the release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: xnextbsd-latest
+          TAG: ${{ env.BUILD_RELEASE == 'beta-build' && 'xnextbsd-beta' || 'xnextbsd-latest' }}
         run: |
           if gh api "repos/$GH_REPO/git/refs/tags/$TAG" >/dev/null 2>&1; then
             gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" \
@@ -186,11 +192,11 @@ jobs:
             gh api -X POST "repos/$GH_REPO/git/refs" \
               -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
           fi
-          notes="Xnextbsd built from $GITHUB_SHA by run $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID. Replaced on every build of master. Install with nextbsd-gnustep-apps' install-apps.sh, or: gmake install XNEXTBSD=/path/to/Xnextbsd-\$(uname -m)"
+          notes="Xnextbsd built from $GITHUB_SHA by run $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID. Replaced on every build of $GITHUB_REF_NAME. Install with nextbsd-gnustep-apps' install-apps.sh, or: gmake install XNEXTBSD=/path/to/Xnextbsd-\$(uname -m)"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --notes "$notes"
           else
             gh release create "$TAG" --verify-tag --prerelease \
-              --title "Xnextbsd (latest master build)" --notes "$notes"
+              --title "Xnextbsd (latest $GITHUB_REF_NAME build)" --notes "$notes"
           fi
           gh release upload "$TAG" out/* --clobber
