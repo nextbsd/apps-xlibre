@@ -1,0 +1,86 @@
+/* XLibreController.m:107, XLibreController.m:116 */
+"Info" = "情報";
+
+/* XLibreController.m:108, XLibreController.m:126 */
+"Applications" = "アプリケーション";
+
+/* XLibreController.m:112 */
+"About XLibre" = "XLibre について";
+
+/* XLibreController.m:114 */
+"Preferences..." = "環境設定...";
+
+/* XLibreController.m:129 */
+"Hide" = "隠す";
+
+/* XLibreController.m:130, XLibreController.m:160, XLibreController.m:631 */
+"Quit" = "終了";
+
+/* XLibreController.m:194 */
+"The window manager couldn't start on the X server." = "X サーバ上でウインドウマネージャを起動できませんでした。";
+
+/* XLibreController.m:347 */
+"Can't run %@: %@" = "%1$@ を実行できません: %2$@";
+
+/* XLibreController.m:472 */
+"XLibre Preferences" = "XLibre 環境設定";
+
+/* XLibreController.m:479 */
+"Run when XLibre starts:" = "XLibre の起動時に実行:";
+
+/* XLibreController.m:496 */
+"Leave empty to start nothing. More programs for the Applications menu: the XLibreApplications default." = "空欄にすると何も起動しません。アプリケーションメニューの項目は XLibreApplications デフォルトで追加できます。";
+
+/* XLibreController.m:510 */
+"Copy xterm selections to the clipboard" = "xterm の選択範囲をクリップボードにコピー";
+
+/* XLibreController.m:519 */
+"Open in low resolution" = "低解像度で開く";
+
+/* XLibreController.m:529 */
+"On a HiDPI display, X11 programs draw at 1x and are scaled up, as in XQuartz. Takes effect the next time XLibre starts." = "HiDPI ディスプレイでは、XQuartz と同じく X11 プログラムを等倍で描いて拡大します。次に XLibre を起動したときに有効になります。";
+
+/* XLibreController.m:629 */
+"Quit XLibre?" = "XLibre を終了しますか?";
+
+/* XLibreController.m:630 */
+"All X11 applications will close." = "すべての X11 アプリケーションが終了します。";
+
+/* XLibreController.m:631 */
+"Cancel" = "キャンセル";
+
+/* XLServer.m:196 */
+"There is no X server at %@. Install Xnextbsd into the app with \"gmake install XNEXTBSD=/path/to/Xnextbsd\"." = "%@ に X サーバがありません。「gmake install XNEXTBSD=/path/to/Xnextbsd」で Xnextbsd をアプリにインストールしてください。";
+
+/* XLServer.m:204 */
+"xauth isn't installed (looked in /usr/X11/bin and PATH)." = "xauth がインストールされていません (/usr/X11/bin と PATH を探しました)。";
+
+/* XLServer.m:209 */
+"Can't read /dev/urandom for an X cookie." = "X のクッキー用に /dev/urandom を読めません。";
+
+/* XLServer.m:218 */
+"Can't make a directory in %@: %s" = "%1$@ にディレクトリを作成できません: %2$s";
+
+/* XLServer.m:231 */
+"xauth couldn't write the X server's cookie." = "xauth が X サーバのクッキーを書き込めませんでした。";
+
+/* XLServer.m:254, XLServer.m:298 */
+"Can't start the X server: %s" = "X サーバを起動できません: %s";
+
+/* XLServer.m:329 */
+"The X server quit while starting. Its messages are in XLibre's log (standard error)." = "X サーバが起動中に終了しました。メッセージは XLibre のログ (標準エラー出力) にあります。";
+
+/* XLServer.m:332 */
+"The X server didn't say which display it took." = "X サーバが使用するディスプレイ番号を返しませんでした。";
+
+/* xcb/XCBWindow.m */
+"Force Quit Application" = "アプリケーションを強制終了";
+
+/* xcb/XCBWindow.m */
+"The window \"%@\" has not closed.\nDo you want to force quit the application?" = "ウインドウ「%@」が閉じません。\nアプリケーションを強制終了しますか?";
+
+/* xcb/XCBWindow.m */
+"Force Quit" = "強制終了";
+
+/* xcb/XCBWindow.m */
+"Wait" = "待つ";
