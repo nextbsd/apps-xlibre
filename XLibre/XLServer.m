@@ -193,20 +193,20 @@ serverEnvironment(NSDictionary *credentials)
     struct pollfd pfd;
 
     if ([server length] == 0 || ![fm isExecutableFileAtPath:server]) {
-        *error = [NSString stringWithFormat:@"There is no X server at %@. "
+        *error = [NSString stringWithFormat:NSLocalizedString(@"There is no X server at %@. "
                   "Install Xnextbsd into the app with "
-                  "\"gmake install XNEXTBSD=/path/to/Xnextbsd\".",
+                  "\"gmake install XNEXTBSD=/path/to/Xnextbsd\".", nil),
                   server ?: @"XLibre.app/Resources/Xnextbsd"];
         return NO;
     }
     _xauth = [[self class] xauthPath];
     if (_xauth == nil) {
-        *error = @"xauth isn't installed (looked in /usr/X11/bin and PATH).";
+        *error = NSLocalizedString(@"xauth isn't installed (looked in /usr/X11/bin and PATH).", nil);
         return NO;
     }
     cookie = newCookie();
     if (cookie == nil) {
-        *error = @"Can't read /dev/urandom for an X cookie.";
+        *error = NSLocalizedString(@"Can't read /dev/urandom for an X cookie.", nil);
         return NO;
     }
 
@@ -215,7 +215,7 @@ serverEnvironment(NSDictionary *credentials)
     tmpl = [NSTemporaryDirectory() stringByAppendingPathComponent:@"xlibre.XXXXXX"];
     snprintf(dirbuf, sizeof(dirbuf), "%s", [tmpl fileSystemRepresentation]);
     if (mkdtemp(dirbuf) == NULL) {
-        *error = [NSString stringWithFormat:@"Can't make a directory in %@: %s",
+        *error = [NSString stringWithFormat:NSLocalizedString(@"Can't make a directory in %@: %s", nil),
                   NSTemporaryDirectory(), strerror(errno)];
         return NO;
     }
@@ -228,7 +228,7 @@ serverEnvironment(NSDictionary *credentials)
     snprintf(serverAuthFile, sizeof(serverAuthFile), "%s",
              [_serverAuth fileSystemRepresentation]);
     if (![self xauth:@[@"-q", @"-f", _serverAuth, @"add", @":0", @".", cookie]]) {
-        *error = @"xauth couldn't write the X server's cookie.";
+        *error = NSLocalizedString(@"xauth couldn't write the X server's cookie.", nil);
         [self removeServerAuth];
         return NO;
     }
@@ -251,7 +251,7 @@ serverEnvironment(NSDictionary *credentials)
     argv = calloc([args count] + 1, sizeof(char *));
     envp = serverEnvironment(credentials);
     if (argv == NULL || envp == NULL || pipe(fds) < 0) {
-        *error = [NSString stringWithFormat:@"Can't start the X server: %s",
+        *error = [NSString stringWithFormat:NSLocalizedString(@"Can't start the X server: %s", nil),
                   strerror(errno)];
         free(argv);
         free(envp);
@@ -295,7 +295,7 @@ serverEnvironment(NSDictionary *credentials)
     free(envp);
     XLServerChildPid = _pid > 0 ? _pid : 0;
     if (_pid < 0) {
-        *error = [NSString stringWithFormat:@"Can't start the X server: %s",
+        *error = [NSString stringWithFormat:NSLocalizedString(@"Can't start the X server: %s", nil),
                   strerror(errno)];
         close(fds[0]);
         [self removeServerAuth];
@@ -326,10 +326,10 @@ serverEnvironment(NSDictionary *credentials)
     buf[len] = '\0';
     if (len == 0 || buf[0] < '0' || buf[0] > '9') {
         if (reaped(_pid))
-            *error = @"The X server quit while starting. Its messages "
-                     "are in XLibre's log (standard error).";
+            *error = NSLocalizedString(@"The X server quit while starting. Its messages "
+                     "are in XLibre's log (standard error).", nil);
         else
-            *error = @"The X server didn't say which display it took.";
+            *error = NSLocalizedString(@"The X server didn't say which display it took.", nil);
         [self stop];
         return NO;
     }

@@ -1,0 +1,86 @@
+/* XLibreController.m:107, XLibreController.m:116 */
+"Info" = "Info";
+
+/* XLibreController.m:108, XLibreController.m:126 */
+"Applications" = "Applications";
+
+/* XLibreController.m:112 */
+"About XLibre" = "About XLibre";
+
+/* XLibreController.m:114 */
+"Preferences..." = "Preferences...";
+
+/* XLibreController.m:129 */
+"Hide" = "Hide";
+
+/* XLibreController.m:130, XLibreController.m:160, XLibreController.m:631 */
+"Quit" = "Quit";
+
+/* XLibreController.m:194 */
+"The window manager couldn't start on the X server." = "The window manager couldn't start on the X server.";
+
+/* XLibreController.m:347 */
+"Can't run %@: %@" = "Can't run %@: %@";
+
+/* XLibreController.m:472 */
+"XLibre Preferences" = "XLibre Preferences";
+
+/* XLibreController.m:479 */
+"Run when XLibre starts:" = "Run when XLibre starts:";
+
+/* XLibreController.m:496 */
+"Leave empty to start nothing. More programs for the Applications menu: the XLibreApplications default." = "Leave empty to start nothing. More programs for the Applications menu: the XLibreApplications default.";
+
+/* XLibreController.m:510 */
+"Copy xterm selections to the clipboard" = "Copy xterm selections to the clipboard";
+
+/* XLibreController.m:519 */
+"Open in low resolution" = "Open in low resolution";
+
+/* XLibreController.m:529 */
+"On a HiDPI display, X11 programs draw at 1x and are scaled up, as in XQuartz. Takes effect the next time XLibre starts." = "On a HiDPI display, X11 programs draw at 1x and are scaled up, as in XQuartz. Takes effect the next time XLibre starts.";
+
+/* XLibreController.m:629 */
+"Quit XLibre?" = "Quit XLibre?";
+
+/* XLibreController.m:630 */
+"All X11 applications will close." = "All X11 applications will close.";
+
+/* XLibreController.m:631 */
+"Cancel" = "Cancel";
+
+/* XLServer.m:196 */
+"There is no X server at %@. Install Xnextbsd into the app with \"gmake install XNEXTBSD=/path/to/Xnextbsd\"." = "There is no X server at %@. Install Xnextbsd into the app with \"gmake install XNEXTBSD=/path/to/Xnextbsd\".";
+
+/* XLServer.m:204 */
+"xauth isn't installed (looked in /usr/X11/bin and PATH)." = "xauth isn't installed (looked in /usr/X11/bin and PATH).";
+
+/* XLServer.m:209 */
+"Can't read /dev/urandom for an X cookie." = "Can't read /dev/urandom for an X cookie.";
+
+/* XLServer.m:218 */
+"Can't make a directory in %@: %s" = "Can't make a directory in %@: %s";
+
+/* XLServer.m:231 */
+"xauth couldn't write the X server's cookie." = "xauth couldn't write the X server's cookie.";
+
+/* XLServer.m:254, XLServer.m:298 */
+"Can't start the X server: %s" = "Can't start the X server: %s";
+
+/* XLServer.m:329 */
+"The X server quit while starting. Its messages are in XLibre's log (standard error)." = "The X server quit while starting. Its messages are in XLibre's log (standard error).";
+
+/* XLServer.m:332 */
+"The X server didn't say which display it took." = "The X server didn't say which display it took.";
+
+/* xcb/XCBWindow.m */
+"Force Quit Application" = "Force Quit Application";
+
+/* xcb/XCBWindow.m */
+"The window \"%@\" has not closed.\nDo you want to force quit the application?" = "The window \"%@\" has not closed.\nDo you want to force quit the application?";
+
+/* xcb/XCBWindow.m */
+"Force Quit" = "Force Quit";
+
+/* xcb/XCBWindow.m */
+"Wait" = "Wait";
