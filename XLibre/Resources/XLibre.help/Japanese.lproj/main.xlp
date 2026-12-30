@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XLibre Help, in Japanese: same ids and links as ../main.xlp. The
+     format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>XLibre ヘルプ</title>
+</header>
+
+<chapter id="running-x11-programs" name="X11 プログラムを実行する" keywords="x11 x xterm program start applications menu display プログラム 起動 アプリケーション メニュー ディスプレイ">
+<p>XLibre を使うと、Linux や BSD のデスクトップ向けに作られた X11 プログラムを、NextBSD のアプリと並べて実行できます。XLibre を開くと <b>xterm</b> が開きます。そこから起動したプログラム (<code>xclock</code> や <code>firefox</code> など) のウインドウはデスクトップに開きます。</p>
+
+<img src="xlibre-windows.png" width="720"/>
+
+<aside>
+  <h2>キーボードで</h2>
+  <table>
+    <tr><td><kbd>⌘N</kbd></td><td>新しい xterm</td></tr>
+    <tr><td><kbd>⌘,</kbd></td><td>環境設定</td></tr>
+    <tr><td><kbd>⌘H</kbd></td><td>X11 のウインドウをすべて隠す</td></tr>
+    <tr><td><kbd>⌘Q</kbd></td><td>XLibre とその X11 プログラムを終了</td></tr>
+  </table>
+  <tip>メニューのショートカットには Command キーを使います。PC のキーボードではスタート (Windows) キーです。X11 のウインドウが手前にあるときも使えます。</tip>
+  <related>
+    <ref id="x11-windows">X11 のウインドウ</ref>
+    <ref id="xlibre-preferences">環境設定</ref>
+  </related>
+</aside>
+
+
+<p><b>アプリケーション › xterm</b> (<kbd>⌘N</kbd>) で、xterm をもう 1 つ開きます。自分で追加したほかのプログラムはその下に並びます。<ref id="xlibre-preferences">環境設定</ref>を見てください。</p>
+
+<p>ファイルビューアから X11 プログラムを開くには、XLibre で開きます。XLibre が起動していなければ起動し、xterm の代わりにそのプログラムを実行します。</p>
+
+<note>X11 プログラムは、Terminal ではなく xterm から起動してください。X サーバの場所を知っているのは、XLibre と、XLibre が起動したプログラムだけです。</note>
+</chapter>
+
+<chapter id="x11-windows" name="X11 のウインドウ" keywords="window title bar minimize zoom maximize close hide dock full screen displays ウインドウ タイトルバー 最小化 拡大 最大化 閉じる 隠す フルスクリーン ディスプレイ">
+<p>X11 のウインドウには、デスクトップのスタイルで描かれた NextBSD のタイトルバーが付き、ほかのウインドウと一緒に移動、重ねて表示、タイル表示されます。</p>
+<ul>
+  <li><b>クローズ</b>ボタンは、プログラムにウインドウを閉じるよう求めます。</li>
+  <li><b>最小化</b>ボタンは、ほかのアプリのウインドウと同じように最小化します。Workspace の環境設定で変えていなければ、Dock に入ります。そこでクリックすると戻ります。</li>
+  <li><b>拡大</b>ボタンは、Dock を除いた画面いっぱいにウインドウを広げます。もう一度クリックすると元の大きさに戻ります。</li>
+</ul>
+<p>これらのウインドウはすべて XLibre のものなので、その中で作業している間も XLibre のメニューが使え、<b>隠す</b> (<kbd>⌘H</kbd>) でまとめて隠れます。</p>
+<p>ビデオプレーヤーのようにフルスクリーンになるプログラムは、ウインドウの大部分があるディスプレイいっぱいに表示されます。ディスプレイが複数あるときは、X11 プログラムからはそれぞれが別のモニタに見えます。</p>
+<p>X11 のウインドウが開いているときに<b>終了</b> (<kbd>⌘Q</kbd>) を選ぶと、<b>すべての X11 アプリケーションが終了します。</b>と確認します。</p>
+</chapter>
+
+<chapter id="x11-copy-paste" name="コピーとペースト" keywords="clipboard copy paste selection pasteboard xterm middle クリップボード コピー ペースト 選択範囲 中ボタン">
+<p>XLibre は、コピーしたテキスト、リッチテキスト、イメージを、X11 プログラムと NextBSD のアプリの間で双方向に受け渡します。</p>
+<ul>
+  <li>X11 プログラムでコピーしたものは NextBSD のアプリで <kbd>⌘V</kbd> でペーストでき、NextBSD のアプリでコピーしたものは X11 プログラムでペーストできます。</li>
+  <li>X11 プログラムで選択したテキスト (X11 で中ボタンでペーストするもの) は、NextBSD のアプリの中ボタンのペーストとも共有されます。</li>
+  <li>xterm では、テキストを選択するだけでコピーされるので、ほかのアプリで <kbd>⌘V</kbd> でペーストできます。これは環境設定でオフにできます。</li>
+</ul>
+</chapter>
+
+<chapter id="xlibre-preferences" name="環境設定" keywords="preferences startup xterm clipboard low resolution hidpi applications menu 環境設定 起動 クリップボード 低解像度 アプリケーション メニュー">
+<p><b>情報 › 環境設定...</b> (<kbd>⌘,</kbd>):</p>
+<ul>
+  <li><b>XLibre の起動時に実行</b>: XLibre を開いたときに実行するコマンド。初めは <code>/usr/X11/bin/xterm</code> です。<code>xclock -digital</code> のように後ろにオプションを付けられます。空欄にすると何も起動しません。</li>
+  <li><b>xterm の選択範囲をクリップボードにコピー</b>: 初めはオン。変更したあとに開いた xterm から反映されます。</li>
+  <li><b>低解像度で開く</b>: 初めはオフ。HiDPI ディスプレイでは、X11 プログラムは通常そのディスプレイの細かさで描かれます。オンにすると、通常の大きさで描いてから拡大します。古いプログラムの中にはこれが必要なものがあります。次に XLibre を開いたときに有効になります。</li>
+</ul>
+<h2>アプリケーションメニューにプログラムを追加する</h2>
+<p><code>XLibreApplications</code> の設定で、xterm の下にプログラムを追加できます。それぞれ、コマンドか、名前・コマンド・ショートカットキーの組で指定します。xterm で次のように入力します。</p>
+<pre>defaults write org.nextbsd.XLibre XLibreApplications '("xclock", {Name = "Clock"; Command = "xclock -digital"; Key = "k";})'</pre>
+<p>次に XLibre を開いたときに一覧に表示されます。このコマンドは、前に追加したものを置き換えます。</p>
+</chapter>
+
+<chapter id="xlibre-trouble" name="うまくいかないとき" keywords="error x server xauth quit black screen sharing エラー X サーバ 終了 黒い 画面共有">
+<ul>
+  <li><b>... に X サーバがありません。</b> XLibre.app の Resources フォルダにあるはずの X サーバ <code>Xnextbsd</code> がありません。</li>
+  <li><b>xauth がインストールされていません。</b> X サーバを自分専用にしておくため、XLibre には <code>/usr/X11/bin</code> の <code>xauth</code> が必要です。</li>
+  <li><b>X サーバが起動中に終了しました。</b> メッセージは XLibre のログにあります。もう一度試してください。何度も起きるときは、そのメッセージを添えて報告してください。</li>
+  <li><b>XLibre がひとりでに終了する。</b> X サーバが止まると XLibre は終了し、その X11 プログラムも閉じます。</li>
+  <li><b>プログラムがディスプレイを開けないと言う。</b> Terminal やほかのアプリから起動しています。xterm かアプリケーションメニューから起動してください。</li>
+  <li><b>画面共有が黒くなる。</b> ビデオ通話中の Firefox のように画面を共有したり収録したりする X11 プログラムについては、そのプログラムの名前で事前に確認が出ます。画面収録の確認で許可してください。</li>
+</ul>
+</chapter>
+</document>

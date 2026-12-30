@@ -104,16 +104,16 @@ NSString *const URSXConnectionLostNotification = @"URSXConnectionLostNotificatio
 {
     NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
     NSMenu *main = [[NSMenu alloc] initWithTitle:@"XLibre"];
-    NSMenu *info = [[NSMenu alloc] initWithTitle:@"Info"];
-    NSMenu *apps = [[NSMenu alloc] initWithTitle:@"Applications"];
+    NSMenu *info = [[NSMenu alloc] initWithTitle:NSLocalizedString(@"Info", nil)];
+    NSMenu *apps = [[NSMenu alloc] initWithTitle:NSLocalizedString(@"Applications", nil)];
     NSArray *more = [d arrayForKey:@"XLibreApplications"];
     NSMenuItem *item;
 
-    [self addItem:@"About XLibre" action:@selector(orderFrontStandardInfoPanel:)
+    [self addItem:NSLocalizedString(@"About XLibre", nil) action:@selector(orderFrontStandardInfoPanel:)
               key:nil to:info];
-    [self addItem:@"Preferences..." action:@selector(showPreferences:)
+    [self addItem:NSLocalizedString(@"Preferences...", nil) action:@selector(showPreferences:)
               key:@"," to:info];
-    item = [self addItem:@"Info" action:NULL key:nil to:main];
+    item = [self addItem:NSLocalizedString(@"Info", nil) action:NULL key:nil to:main];
     [main setSubmenu:info forItem:item];
 
     item = [self addItem:@"xterm" action:@selector(runApplication:)
@@ -123,11 +123,11 @@ NSString *const URSXConnectionLostNotification = @"URSXConnectionLostNotificatio
         [apps addItem:[NSMenuItem separatorItem]];
     for (id entry in more)
         [self addApplication:entry to:apps];
-    item = [self addItem:@"Applications" action:NULL key:nil to:main];
+    item = [self addItem:NSLocalizedString(@"Applications", nil) action:NULL key:nil to:main];
     [main setSubmenu:apps forItem:item];
 
-    [self addItem:@"Hide" action:@selector(hide:) key:@"h" to:main];
-    [self addItem:@"Quit" action:@selector(terminate:) key:@"q" to:main];
+    [self addItem:NSLocalizedString(@"Hide", nil) action:@selector(hide:) key:@"h" to:main];
+    [self addItem:NSLocalizedString(@"Quit", nil) action:@selector(terminate:) key:@"q" to:main];
     [NSApp setMainMenu:main];
 }
 
@@ -157,7 +157,7 @@ NSString *const URSXConnectionLostNotification = @"URSXConnectionLostNotificatio
 - (void)fail:(NSString *)message
 {
     NSLog(@"[XLibre] %@", message);
-    [self runAlert:@"XLibre" message:message default:@"Quit" alternate:nil];
+    [self runAlert:@"XLibre" message:message default:NSLocalizedString(@"Quit", nil) alternate:nil];
     _serverGone = YES;
     [NSApp terminate:nil];
 }
@@ -191,7 +191,7 @@ NSString *const URSXConnectionLostNotification = @"URSXConnectionLostNotificatio
     [GSTheme theme];
     _wm = [[URSHybridEventHandler alloc] init];
     if (_wm == nil || ![_wm start]) {
-        [self fail:@"The window manager couldn't start on the X server."];
+        [self fail:NSLocalizedString(@"The window manager couldn't start on the X server.", nil)];
         return;
     }
     [self loadResources];
@@ -344,7 +344,7 @@ NSString *const URSXConnectionLostNotification = @"URSXConnectionLostNotificatio
     @try {
         [task launch];
     } @catch (NSException *e) {
-        NSRunAlertPanel(@"XLibre", @"Can't run %@: %@", @"OK", nil, nil,
+        NSRunAlertPanel(@"XLibre", NSLocalizedString(@"Can't run %@: %@", nil), @"OK", nil, nil,
                         path, [e reason]);
     }
 }
@@ -469,14 +469,14 @@ static NSRect XLPrefsRect(CGFloat x, CGFloat top, CGFloat width,
                       styleMask:NSTitledWindowMask | NSClosableWindowMask
                         backing:NSBackingStoreBuffered
                           defer:YES];
-        [_prefs setTitle:@"XLibre Preferences"];
+        [_prefs setTitle:NSLocalizedString(@"XLibre Preferences", nil)];
         [_prefs setReleasedWhenClosed:NO];
         [_prefs setDelegate:(id)self];
         view = [_prefs contentView];
 
         label = [[NSTextField alloc] initWithFrame:
                     XLPrefsRect(x, top, XLPrefsWidth, XLPrefsFieldHeight)];
-        [label setStringValue:@"Run when XLibre starts:"];
+        [label setStringValue:NSLocalizedString(@"Run when XLibre starts:", nil)];
         [label setEditable:NO];
         [label setSelectable:NO];
         [label setBezeled:NO];
@@ -493,8 +493,8 @@ static NSRect XLPrefsRect(CGFloat x, CGFloat top, CGFloat width,
 
         note = [[NSTextField alloc] initWithFrame:
                     XLPrefsRect(x, top, XLPrefsWidth, XLPrefsNoteHeight)];
-        [note setStringValue:@"Leave empty to start nothing. More programs "
-              "for the Applications menu: the XLibreApplications default."];
+        [note setStringValue:NSLocalizedString(@"Leave empty to start nothing. More programs "
+              "for the Applications menu: the XLibreApplications default.", nil)];
         [note setEditable:NO];
         [note setSelectable:NO];
         [note setBezeled:NO];
@@ -507,7 +507,7 @@ static NSRect XLPrefsRect(CGFloat x, CGFloat top, CGFloat width,
             XLPrefsRect(x, top, XLPrefsWidth, XLPrefsCheckHeight)];
         [_prefsSelectToClipboard setButtonType:NSSwitchButton];
         [_prefsSelectToClipboard setTitle:
-            @"Copy xterm selections to the clipboard"];
+            NSLocalizedString(@"Copy xterm selections to the clipboard", nil)];
         [_prefsSelectToClipboard setTarget:self];
         [_prefsSelectToClipboard setAction:@selector(selectToClipboardChanged:)];
         [view addSubview:_prefsSelectToClipboard];
@@ -516,7 +516,7 @@ static NSRect XLPrefsRect(CGFloat x, CGFloat top, CGFloat width,
         _prefsLowResolution = [[NSButton alloc] initWithFrame:
             XLPrefsRect(x, top, XLPrefsWidth, XLPrefsCheckHeight)];
         [_prefsLowResolution setButtonType:NSSwitchButton];
-        [_prefsLowResolution setTitle:@"Open in low resolution"];
+        [_prefsLowResolution setTitle:NSLocalizedString(@"Open in low resolution", nil)];
         [_prefsLowResolution setTarget:self];
         [_prefsLowResolution setAction:@selector(lowResolutionChanged:)];
         [view addSubview:_prefsLowResolution];
@@ -526,9 +526,9 @@ static NSRect XLPrefsRect(CGFloat x, CGFloat top, CGFloat width,
             XLPrefsRect(x + XLPrefsCheckIndent, top,
                         XLPrefsWidth - XLPrefsCheckIndent,
                         XLPrefsScaleNoteHeight)];
-        [note setStringValue:@"On a HiDPI display, X11 programs draw at 1x "
+        [note setStringValue:NSLocalizedString(@"On a HiDPI display, X11 programs draw at 1x "
               "and are scaled up, as in XQuartz. Takes effect the next time "
-              "XLibre starts."];
+              "XLibre starts.", nil)];
         [note setEditable:NO];
         [note setSelectable:NO];
         [note setBezeled:NO];
@@ -626,9 +626,9 @@ static NSRect XLPrefsRect(CGFloat x, CGFloat top, CGFloat width,
 
     if (_serverGone || _wm == nil || [_wm managedWindowCount] == 0)
         return NSTerminateNow;
-    answer = [self runAlert:@"Quit XLibre?"
-                    message:@"All X11 applications will close."
-                    default:@"Quit" alternate:@"Cancel"];
+    answer = [self runAlert:NSLocalizedString(@"Quit XLibre?", nil)
+                    message:NSLocalizedString(@"All X11 applications will close.", nil)
+                    default:NSLocalizedString(@"Quit", nil) alternate:NSLocalizedString(@"Cancel", nil)];
     return answer == NSAlertDefaultReturn ? NSTerminateNow : NSTerminateCancel;
 }
 
